@@ -621,9 +621,28 @@
   function asiaAustraliaDays(p) {
     const days = DAYS_AUSTRALIA.slice(0,p.sydneyNights === 4 ? 15 : 16).map(d => ({
       ...d, legLabel:d.legLabel.replace(/NT (\d+)\/5(?: · EXTENDED!)?/g,'NT $1/'+p.sydneyNights),
-      summary:d.summary.replace(' or Air Canada via Vancouver for Vanuatu-Only.','.'),
-      hours:d.hours.map(([t,h])=>[t,h.replace(/ <em>\(Option 2 Vanuatu-Only:[\s\S]*?<\/em>/,'').replace('pack for Vanuatu!','pack for the next destination!').replace('5 Sydney breakfasts',p.sydneyNights+' Sydney breakfasts')])
+      hours:d.hours.map(([t,h])=>[t,h.replace('pack for Vanuatu!','pack for the next destination!').replace('5 Sydney breakfasts',p.sydneyNights+' Sydney breakfasts')])
     }));
+    const [outbound, domestic] = BB_ASIA_AU_FLIGHTS;
+    Object.assign(days[0], {
+      summary: 'Depart JFK with American and Jetstar via Los Angeles and Sydney.',
+      tags: ['JFK → LAX → SYD → BNE', 'Check baggage allowance'],
+      hours: [['5:30 PM', outbound[2]]]
+    });
+    days[1].tags = ['International Date Line', 'UTC+10 in Brisbane'];
+    days[1].hours = [['In flight', 'Cross the Pacific and the International Date Line.']];
+    days[2].hours.splice(0, 2, ['11:00 AM', 'Land in Brisbane. The listed itinerary connects through Sydney for entry to Australia.']);
+    Object.assign(days[11], {
+      title: 'Fly Brisbane → Sydney',
+      summary: 'Take the afternoon Jetstar flight, then check into the Sydney suite and head out for dinner.',
+      tags: ['Jetstar nonstop', 'Meriton 3BR $50/pp/nt', 'Maxi Taxi A$80 Flat'],
+      hours: [
+        ['Morning', 'Check out of the Brisbane hotel and transfer to BNE Airport.'],
+        ['2:10–3:45 PM', domestic[2]],
+        ['After arrival', 'Take a Maxi Taxi to Meriton Suites CBD. Walk the harbour if daylight allows.'],
+        days[11].hours.at(-1)
+      ]
+    });
     if(p.sydneyNights===6)days.push({day:17,date:'Sun, Jul 11',leg:'sydney',legLabel:'LEG 1 · SYDNEY (NT 6/6)',title:'Extra Sydney Day',summary:'The Singapore proposal reserves one additional day in Sydney. Keep it flexible for rest or missed sightseeing.',tags:['Flexible day','Extra Sydney night'],hours:[['Morning','Choose a relaxed Sydney activity or revisit a favorite area.'],['Afternoon','Rest, pack and prepare for the Singapore flight.']]});
     return days;
   }
@@ -723,17 +742,24 @@
     const rows=BUDGET_LEG1_ROWS.map(r=>[...r]);
     rows[3]=['Lodging','Sydney '+p.sydneyNights+' nights: shared 3-bedroom suite; scaled from existing plan','A$450/nt × '+p.sydneyNights,248+(p.sydneyNights-5)*50,'Existing plan baseline','https://www.meritonsuites.com.au'];
     rows[4]=['Food','Brisbane and Sydney meals; adjusted from existing plan for '+p.sydneyNights+' Sydney nights','Planning baseline',462+(p.sydneyNights-5)*33,'Existing plan baseline','https://www.numbeo.com'];
-    const au=rows.reduce((n,r)=>n+r[3],0),post=p.budget.reduce((n,r)=>n+r[3],0),total=au+post;
+    const toBudgetRow = ([date, route, schedule, fare, link]) => [
+      'Flights', date + ' ' + route + ' · ' + schedule, money(fare) + ' for six',
+      fare / 6, 'Google Flights', link
+    ];
+    rows.splice(0, 2, ...BB_ASIA_AU_FLIGHTS.map(toBudgetRow));
+    rows.push(['Baggage', 'Checked baggage reserve for the two Australia flights', 'Planning allowance', 75, 'Recheck fare rules', '#flights']);
+    const postRows = [...p.flights.filter(flight => flight[3] !== null).map(toBudgetRow), ...p.budget];
+    const au=rows.reduce((n,r)=>n+r[3],0),post=postRows.reduce((n,r)=>n+r[3],0),total=au+post;
     const status=total<=6000?money(6000-total)+'/pp below $6,000':money(total-6000)+'/pp above $6,000';
     document.getElementById('heroTotal').textContent=money(total)+'/pp';
     document.getElementById('heroSub').textContent=status+' · provisional';
     document.getElementById('heroAu').textContent=money(au)+'/pp';
     document.getElementById('heroPost').textContent=money(post)+'/pp';
     const card=(title,value,note,grand=false)=>'<div class="budget-card'+(grand?' is-grand':'')+'"><small>'+title+'</small><p class="budget-big">'+money(value)+'<span style="font-size:16px"> / pp</span></p><p class="budget-sub">Group of 6: <strong>'+money(value*6)+'</strong></p><div class="budget-bar"><div class="budget-fill" style="width:'+Math.min(100,Math.round(value/(grand?6000:total)*100))+'%"></div></div><p class="budget-meta">'+note+'</p></div>';
-    document.getElementById('budgetSplit').innerHTML=card('LEG 1 · AUSTRALIA',au,'Existing detailed plan baseline, adjusted for Sydney nights. Includes booked Brisbane hotel.')+card('LEG 2 · POST-AUSTRALIA',post,'Research checked Dec 3, 2026: published rates and fare benchmarks plus marked planning reserves.')+card('COMBINED FULL-TRIP ESTIMATE',total,status+' · not a verified quote.',true);
+    document.getElementById('budgetSplit').innerHTML=card('LEG 1 · AUSTRALIA',au,'Includes the booked Brisbane hotel, a Sydney stay estimate and date-specific airfare.')+card('LEG 2 · POST-AUSTRALIA',post,'Date-specific airfare, published rates and planning allowances.')+card('COMBINED FULL-TRIP ESTIMATE',total,status+' · airfare checked Dec 3, 2026.',true);
     const table=(rs,label,sum)=>'<table class="cost-table"><thead><tr><th>Category</th><th>Item &amp; Details</th><th>Local rate / basis</th><th class="num">Per person</th><th class="num">Group (6)</th><th>Source</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><strong>'+r[0]+'</strong></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="num"><strong>'+money(r[3])+'</strong></td><td class="num">'+money(r[3]*6)+'</td><td><a href="'+r[5]+'">'+r[4]+'</a></td></tr>').join('')+'<tr class="total-row"><td colspan="3">'+label+'</td><td class="num">'+money(sum)+'</td><td class="num">'+money(sum*6)+'</td><td>USD estimate</td></tr></tbody></table>';
     document.getElementById('leg1Table').innerHTML=table(rows,'SUBTOTAL — AUSTRALIA',au);
-    document.getElementById('leg2Table').innerHTML=table(p.budget,'SUBTOTAL — POST-AUSTRALIA',post);
+    document.getElementById('leg2Table').innerHTML=table(postRows,'SUBTOTAL — POST-AUSTRALIA',post);
   }
   function renderBudget() {
     const p=asiaPlan();if(p){renderAsiaBudget(p);return;}
@@ -784,7 +810,24 @@
   }
 
   function renderFlights() {
-    if(asiaPlan())return;
+    const asia = asiaPlan();
+    if (asia) {
+      const flights = [...BB_ASIA_AU_FLIGHTS, ...asia.flights];
+      const total = flights.reduce((sum, [, , , fare]) => sum + (fare ?? 0), 0);
+      document.getElementById('flightTable').innerHTML = `
+        <table class="cost-table">
+          <thead><tr><th>Date</th><th>Route</th><th>Airline &amp; timing (local)</th><th class="num">Per person</th><th class="num">Group (6)</th><th>Source</th></tr></thead>
+          <tbody>
+            ${flights.map(([date, route, schedule, fare, link]) => `
+              <tr><td>${date}</td><td><strong>${route}</strong></td><td>${schedule}</td>
+                <td class="num">${fare === null ? '—' : money(fare / 6)}</td>
+                <td class="num">${fare === null ? '—' : money(fare)}</td>
+                <td><a href="${link}" target="_blank" rel="noopener noreferrer">${fare === null ? '12Go' : 'Google Flights'} ↗</a></td></tr>`).join('')}
+            <tr class="total-row"><td colspan="3">TOTAL AIRFARE · BEFORE BAGGAGE</td><td class="num">${money(total / 6)}</td><td class="num">${money(total)}</td><td>USD</td></tr>
+          </tbody>
+        </table>`;
+      return;
+    }
     const plan = state.mode === 'vu' ? CHOSEN_FLIGHTS.vu : CHOSEN_FLIGHTS.vf;
     const total = plan.rows.reduce((s, r) => s + r[6], 0);
     const auTotal = plan.rows.filter(r => r[0].startsWith('Leg 1')).reduce((s, r) => s + r[6], 0);

@@ -1,4 +1,21 @@
-/* Source-derived alternative itineraries; cost research checked 2026-12-03. Planning estimates, not live six-seat quotes. */
+/* Source-derived itineraries with Google Flights prices checked 2026-12-03. */
+const BB_ASIA_AU_FLIGHTS = [
+  [
+    "Jun 25",
+    "NYC → BNE",
+    "American + Jetstar · JFK 5:30 PM → BNE 11:00 AM Jun 27 · via LAX and SYD",
+    4781,
+    "https://www.google.com/travel/flights/search?tfs=CBwQAhokEgoyMDI3LTA2LTI1ag0IAhIJL20vMDJfMjg2cgcIARIDQk5FQAFAAUABQAFAAUABSAFwAYIBCwj___________8BmAEC&hl=en&curr=USD"
+  ],
+  [
+    "Jul 6",
+    "BNE → SYD",
+    "Jetstar · 2:10 PM → 3:45 PM · nonstop",
+    434,
+    "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA3LTA2agcIARIDQk5FcgcIARIDU1lEQAFAAUABQAFAAUABSAFwAYIBCwj___________8BmAEC&hl=en&curr=USD"
+  ]
+];
+
 window.BB_ASIA_PLANS = {
   "dalat": {
     "file": "da-lat.html",
@@ -8,7 +25,7 @@ window.BB_ASIA_PLANS = {
     "lead": "A seven-day Vietnam extension with vintage rail, flower gardens, Mongo Land, flexible adventure days and one final night in Ho Chi Minh City.",
     "leg": "vietnam",
     "departure": "Jul 10",
-    "end": "Jul 16 departure; NYC arrival TBD",
+    "end": "Jul 16 departure; Jul 17 NYC arrival on listed flight",
     "sydneyNights": 4,
     "postNights": "6 planned nights (overnight bus may replace first hotel night)",
     "photos": [
@@ -47,7 +64,7 @@ window.BB_ASIA_PLANS = {
       "Sydney · 4 nts",
       "Đà Lạt · Jul 10–15",
       "Ho Chi Minh City · Jul 15–16",
-      "NYC · arrival TBD"
+      "NYC · Jul 17"
     ],
     "videos": [
       [
@@ -76,13 +93,13 @@ window.BB_ASIA_PLANS = {
         "summary": "Nonstop to SGN, then take an overnight sleeper bus or connect to Liên Khương Airport (DLI).",
         "tags": [
           "8h 35–55m flight",
-          "$300 airfare allowance",
+          "~$238/pp displayed fare",
           "$18 sleeper bus allowance"
         ],
         "hours": [
           [
-            "Flight window TBD",
-            "Fly SYD → SGN; actual departure and arrival times not supplied."
+            "10:15 AM–4:05 PM",
+            "Vietjet nonstop to Ho Chi Minh City. Allow time to clear immigration and reach the overnight bus."
           ],
           [
             "After arrival",
@@ -270,12 +287,12 @@ window.BB_ASIA_PLANS = {
         "summary": "One final night in the city; choose a cultural show, museum or excursion.",
         "tags": [
           "DLI → SGN",
-          "$65 airfare allowance"
+          "~$46/pp displayed fare"
         ],
         "hours": [
           [
-            "Morning / flight TBD",
-            "Check out and fly DLI → SGN."
+            "7:50–8:45 AM",
+            "Vietjet nonstop to Ho Chi Minh City. Allow time for the road transfer to DLI."
           ],
           [
             "Afternoon",
@@ -294,44 +311,20 @@ window.BB_ASIA_PLANS = {
         "leg": "vietnam",
         "legLabel": "LEG 2 · VIETNAM",
         "title": "Fly Home",
-        "summary": "Depart Ho Chi Minh City; itinerary and NYC arrival date/time to confirm.",
+        "summary": "Depart Ho Chi Minh City in the afternoon and arrive in New York the following morning on the listed Emirates flight.",
         "tags": [
           "SGN → NYC",
-          "$850 airfare allowance"
+          "~$730/pp displayed fare"
         ],
         "hours": [
           [
-            "Flight TBD",
-            "Check out, transfer to SGN and fly home. Confirm whether connections place arrival on Jul 16 or 17 or later."
+            "5:10 PM",
+            "Emirates via Dubai, arriving at JFK at 8:50 AM on Saturday, Jul 17."
           ]
         ]
       }
     ],
     "budget": [
-      [
-        "Flights",
-        "Jul 10 SYD → SGN; nearby Jul 11 Jetstar nonstop sample $178, Jul 8 Traveloka A$358. Budget above low fare.",
-        "$250–400 planning range",
-        300,
-        "AirHint July samples (Nov 30)",
-        "https://deals.airhint.com/cheapest-deals/one-way/SYD/SGN/7"
-      ],
-      [
-        "Flights",
-        "Jul 15 DLI → SGN; July 4 Traveloka $34.59; July 15 Skyscanner return €80 (not one-way).",
-        "$40–80 planning range",
-        65,
-        "Traveloka July sample",
-        "https://www.traveloka.com/en-en/flight/route/Da-Lat-Ho-Chi-Minh-City.DLI.SGN"
-      ],
-      [
-        "Flights",
-        "Jul 16 SGN → NYC; Expedia historical July one-way average $807; Priceline recent typical $679.",
-        "$700–1,000 planning range",
-        850,
-        "Expedia July historical average",
-        "https://www.expedia.com/lp/flights/sgn/jfk/ho-chi-minh-city-to-new-york?equalTargetTab=tab-0"
-      ],
       [
         "Lodging",
         "Đà Lạt: up to 5 shared-room nights × $36/room ÷ 2 ($90); HCMC 1 night × $60/room ÷ 2 ($30). Overnight bus may reduce lodging by one night.",
@@ -405,31 +398,35 @@ window.BB_ASIA_PLANS = {
         "#prep"
       ]
     ],
-    "budgetNote": "Research checked Dec 3, 2026. USD per person; three shared rooms for six. Australia baseline stays the same, adjusted to four Sydney nights. July airfare samples are nearby-date or historical benchmarks, not exact-date six-seat quotes; no carrier or return arrival is confirmed. Original PDF $2,047 and $2,400 flight totals have unclear scope, and $255–460 weekly estimate unclear inclusions; replaced with itemized independent estimates (not added again). Hotel rates are benchmarks, not reservations. Canyoning, premium hotels and other optional upgrades excluded. HCMC room planning assumption $60 (budget room average $29; see https://www.budgetyourtrip.com/vietnam/ho-chi-minh-city/trip-cost-1566083).",
+    "budgetNote": "USD per person. Airfare uses exact-date Google Flights results for six adults checked Dec 3, 2026. The budget includes separate baggage reserves. Sydney costs reflect four nights. Vietnam lodging assumes three shared rooms, including one night in Ho Chi Minh City. The sleeper bus may replace the first Đà Lạt hotel night. Canyoning and other optional upgrades are outside this budget.",
     "flights": [
       [
         "Jul 10",
         "SYD → SGN",
-        "Nonstop ~8h 35–55m; Jul 11 Jetstar $178 nearby-date sample",
-        "$300 budget; not exact-date quote"
+        "Vietjet · 10:15 AM → 4:05 PM · nonstop",
+        1426,
+        "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA3LTEwagcIARIDU1lEcgcIARIDU0dOQAFAAUABQAFAAUABSAFwAYIBCwj___________8BmAEC&tfu=EgoIABAAGAAgAigB&hl=en&curr=USD"
       ],
       [
         "Jul 10/11",
         "SGN → Đà Lạt",
-        "Sleeper bus 6–8h; current 12Go sample $12.96",
-        "$18 budget (ground transport)"
+        "Sleeper bus · 6–8 h · $18/person planning allowance",
+        null,
+        "https://12go.asia/en/bus/ho-chi-minh-city/da-lat"
       ],
       [
         "Jul 15",
         "DLI → SGN",
-        "Nonstop ~1h; July 4 $34.59 nearby-date sample",
-        "$65 budget"
+        "Vietjet · 7:50 AM → 8:45 AM · nonstop",
+        277,
+        "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA3LTE1agcIARIDRExJcgcIARIDU0dOQAFAAUABQAFAAUABSAFwAYIBCwj___________8BmAEC&hl=en&curr=USD"
       ],
       [
         "Jul 16",
         "SGN → NYC",
-        "Connections and arrival TBD; July historical average $807",
-        "$850 budget"
+        "Emirates · 5:10 PM → JFK 8:50 AM Jul 17 · via Dubai",
+        4378,
+        "https://www.google.com/travel/flights/search?tfs=CBwQAhokEgoyMDI3LTA3LTE2agcIARIDU0dOcg0IAhIJL20vMDJfMjg2QAFAAUABQAFAAUABSAFwAYIBCwj___________8BmAEC&tfu=EgoIABAAGAAgAigB&hl=en&curr=USD"
       ]
     ],
     "checklist": [
@@ -463,7 +460,7 @@ window.BB_ASIA_PLANS = {
     "lead": "Six days in Singapore after an extra day in Sydney: Universal Studios, Gardens by the Bay, pandas, beach options, a flexible day and Jewel Changi.",
     "leg": "singapore",
     "departure": "Jul 12",
-    "end": "Jul 17 departure; NYC arrival TBD",
+    "end": "Jul 17 departure; Jul 18 NYC arrival on listed flight",
     "sydneyNights": 6,
     "postNights": "5 nights",
     "photos": [
@@ -501,7 +498,7 @@ window.BB_ASIA_PLANS = {
       "Brisbane · 9 nts",
       "Sydney · 6 nts",
       "Singapore · Jul 12–17",
-      "NYC · arrival TBD"
+      "NYC · Jul 18"
     ],
     "videos": [
       [
@@ -520,13 +517,13 @@ window.BB_ASIA_PLANS = {
         "summary": "Nonstop flight, hotel check-in and optional evening shows if the group has energy.",
         "tags": [
           "8–9h flight",
-          "$300 airfare allowance",
+          "~$268/pp displayed fare",
           "Free light shows"
         ],
         "hours": [
           [
-            "Flight TBD",
-            "Fly SYD → SIN nonstop; check into hotel."
+            "1:00–7:30 PM",
+            "Scoot nonstop to Changi, followed by hotel check-in."
           ],
           [
             "Evening",
@@ -658,7 +655,7 @@ window.BB_ASIA_PLANS = {
         "summary": "Arrive early to see the Rain Vortex and airport attractions before departing.",
         "tags": [
           "Jewel free viewing",
-          "$925 airfare allowance"
+          "~$768/pp displayed fare"
         ],
         "hours": [
           [
@@ -666,30 +663,14 @@ window.BB_ASIA_PLANS = {
             "Check out and reach Changi with extra time for Jewel and the Rain Vortex."
           ],
           [
-            "Flight TBD",
-            "Depart SIN → NYC; confirm connections, baggage and arrival date."
+            "10:50 PM",
+            "Korean Air via Seoul, arriving at JFK at 10:00 AM on Sunday, Jul 18."
           ]
         ],
         "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jewel%20Changi%20Airport%20Rain%20Vortex%20at%20night.jpg?width=1280"
       }
     ],
     "budget": [
-      [
-        "Flights",
-        "Jul 12 SYD → SIN; AirHint July sample fares $162–228, Traveloka Jul 3 $359.88. Budget above low-cost floor.",
-        "$230–400 planning range",
-        300,
-        "AirHint July samples (Dec 2)",
-        "https://deals.airhint.com/cheapest-deals/one-way/SYD/SIN/7"
-      ],
-      [
-        "Flights",
-        "Jul 17 SIN → NYC; Expedia July historical one-way average $884; Priceline recent typical $786.",
-        "$750–1,200 planning range",
-        925,
-        "Expedia July historical average",
-        "https://www.expedia.com/lp/flights/sin/jfk/singapore-to-new-york?flightType=ONE_WAY"
-      ],
       [
         "Lodging",
         "Five nights, three shared rooms. July 2027 ibis budget Clarke Quay sample $144/room/night; allow $160 gross per room for fees and date variation.",
@@ -779,19 +760,21 @@ window.BB_ASIA_PLANS = {
         "#prep"
       ]
     ],
-    "budgetNote": "Research checked Dec 3, 2026. USD per person, SGD conversion rounded to a planning rate of US$0.78/S$1 (not live FX). Three rooms sharing, five nights. The PDF's S$100–140 room/night is a budget target; July ibis sample US$144/night is used with fee allowance instead. Original $800–1,000 activities/stay estimate has unclear currency/scope and is replaced, not double-counted. July airfare examples and historical average are not exact-date six-seat quotes; return arrival and baggage terms not confirmed. Optional Bintan (~$100 ferry per source), LEGOLAND Malaysia, aquarium instead of beach, extra wildlife parks, express passes and premium activities may increase the total.",
+    "budgetNote": "USD per person. Airfare uses exact-date Google Flights results for six adults checked Dec 3, 2026. The budget includes separate baggage reserves. Sydney costs reflect six nights. Singapore lodging assumes five nights in three shared rooms. SGD conversions use a planning rate of US$0.78/S$1. Cross-border excursions, extra wildlife parks and premium activities are outside this budget.",
     "flights": [
       [
         "Jul 12",
         "SYD → SIN",
-        "Nonstop ~8–9h; July sample fares $162–228; Qantas scheduled Jul 12",
-        "$300 budget; exact-date fare not verified"
+        "Scoot · 1:00 PM → 7:30 PM · nonstop",
+        1610,
+        "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA3LTEyagcIARIDU1lEcgcIARIDU0lOQAFAAUABQAFAAUABSAFwAYIBCwj___________8BmAEC&tfu=EgoIABAAGAAgAigB&hl=en&curr=USD"
       ],
       [
         "Jul 17",
         "SIN → NYC",
-        "Connections and arrival TBD; July historical average $884",
-        "$925 budget"
+        "Korean Air · 10:50 PM → JFK 10:00 AM Jul 18 · via Seoul",
+        4606,
+        "https://www.google.com/travel/flights/search?tfs=CBwQAhokEgoyMDI3LTA3LTE3agcIARIDU0lOcg0IAhIJL20vMDJfMjg2QAFAAUABQAFAAUABSAFwAYIBCwj___________8BmAEC&tfu=EgoIABAAGAAgAigB&hl=en&curr=USD"
       ]
     ],
     "checklist": [
