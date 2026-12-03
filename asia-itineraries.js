@@ -1,4 +1,4 @@
-/* Sanitized, source-derived alternative itinerary proposals. All prices are planning estimates. */
+/* Source-derived alternative itineraries; cost research checked 2026-12-03. Planning estimates, not live six-seat quotes. */
 window.BB_ASIA_PLANS = {
   "dalat": {
     "file": "da-lat.html",
@@ -76,7 +76,8 @@ window.BB_ASIA_PLANS = {
         "summary": "Nonstop to SGN, then take an overnight sleeper bus or connect to Liên Khương Airport (DLI).",
         "tags": [
           "8h 35–55m flight",
-          "Sleeper bus $11–19/pp"
+          "$300 airfare allowance",
+          "$18 sleeper bus allowance"
         ],
         "hours": [
           [
@@ -237,8 +238,8 @@ window.BB_ASIA_PLANS = {
         "title": "Flexible Adventure & Waterfalls",
         "summary": "Choose a waterfall, countryside, spa or adventure based on weather and energy.",
         "tags": [
-          "Optional canyoning",
-          "Pongour · ~60 min away"
+          "Waterfall tour ~$23",
+          "Optional canyoning ~$60–80"
         ],
         "hours": [
           [
@@ -269,7 +270,7 @@ window.BB_ASIA_PLANS = {
         "summary": "One final night in the city; choose a cultural show, museum or excursion.",
         "tags": [
           "DLI → SGN",
-          "Flight time TBD"
+          "$65 airfare allowance"
         ],
         "hours": [
           [
@@ -296,7 +297,7 @@ window.BB_ASIA_PLANS = {
         "summary": "Depart Ho Chi Minh City; itinerary and NYC arrival date/time to confirm.",
         "tags": [
           "SGN → NYC",
-          "Not booked"
+          "$850 airfare allowance"
         ],
         "hours": [
           [
@@ -309,70 +310,126 @@ window.BB_ASIA_PLANS = {
     "budget": [
       [
         "Flights",
-        "Regional and home flights: $2,400 provisional whole-trip airfare minus $889 existing outbound/BNE–SYD baseline",
-        "Source $2,047 split; alternative $2,400",
-        1511,
-        "Submitted PDF + scope assumption",
-        "https://www.google.com/travel/flights"
+        "Jul 10 SYD → SGN; nearby Jul 11 Jetstar nonstop sample $178, Jul 8 Traveloka A$358. Budget above low fare.",
+        "$250–400 planning range",
+        300,
+        "AirHint July samples (Nov 30)",
+        "https://deals.airhint.com/cheapest-deals/one-way/SYD/SGN/7"
       ],
       [
-        "Ground costs",
-        "Upper end of submitted $255–460 weekly estimate; local travel, food, activities and potentially lodging",
-        "$255–460",
-        460,
-        "Submitted PDF",
-        "#schedule"
+        "Flights",
+        "Jul 15 DLI → SGN; July 4 Traveloka $34.59; July 15 Skyscanner return €80 (not one-way).",
+        "$40–80 planning range",
+        65,
+        "Traveloka July sample",
+        "https://www.traveloka.com/en-en/flight/route/Da-Lat-Ho-Chi-Minh-City.DLI.SGN"
       ],
       [
-        "Lodging reserve",
-        "Additional allowance in case lodging is excluded from the weekly estimate",
-        "Scope unclear",
-        180,
-        "Planning reserve",
-        "#prep"
+        "Flights",
+        "Jul 16 SGN → NYC; Expedia historical July one-way average $807; Priceline recent typical $679.",
+        "$700–1,000 planning range",
+        850,
+        "Expedia July historical average",
+        "https://www.expedia.com/lp/flights/sgn/jfk/ho-chi-minh-city-to-new-york?equalTargetTab=tab-0"
+      ],
+      [
+        "Lodging",
+        "Đà Lạt: up to 5 shared-room nights × $36/room ÷ 2 ($90); HCMC 1 night × $60/room ÷ 2 ($30). Overnight bus may reduce lodging by one night.",
+        "$36–60/room/night",
+        120,
+        "Budget Your Trip · Đà Lạt",
+        "https://www.budgetyourtrip.com/vietnam/da-lat"
+      ],
+      [
+        "Food",
+        "Six days in Vietnam including HCMC; $14/day Đà Lạt traveler average plus city/travel allowance.",
+        "~$19/day",
+        115,
+        "Budget Your Trip · Đà Lạt",
+        "https://www.budgetyourtrip.com/vietnam/da-lat"
+      ],
+      [
+        "Transport",
+        "Grab rides, airport transfers and local transport; shared across six where practical.",
+        "Estimated",
+        45,
+        "Local transport benchmark",
+        "https://www.budgetyourtrip.com/vietnam/da-lat"
+      ],
+      [
+        "Transport",
+        "SGN → Đà Lạt sleeper bus; current 12Go example $12.96.",
+        "$11–19 source range",
+        18,
+        "12Go",
+        "https://12go.asia/en/bus/ho-chi-minh-city/da-lat"
+      ],
+      [
+        "Activities",
+        "Railway/gardens/Crazy House $31, Lumiere/Fresh Garden $21, Mongo Land $25, waterfall tour $23, HCMC show/city $30, misc. $15. Canyoning is optional upgrade (roughly $60–80 rather than $23 waterfall tour).",
+        "Mixed source & planning allowances",
+        145,
+        "Tour comparison + submitted PDF",
+        "https://tourchecker.com/da-lat/tours/"
       ],
       [
         "Essentials",
-        "Vietnam e-visa estimate",
-        "$25",
+        "Single-entry Vietnam e-visa",
+        "US$25",
         25,
-        "Submitted PDF",
+        "Vietnam Immigration",
         "https://evisa.gov.vn/"
       ],
       [
-        "Essentials",
-        "Remaining insurance, SIM and baggage allowance",
-        "Not quoted",
-        195,
+        "Baggage",
+        "Checked baggage reserve across extension flights; verify fare bundles",
+        "Estimated",
+        100,
         "Planning allowance",
+        "#flights"
+      ],
+      [
+        "Essentials",
+        "Remaining 40% travel insurance ($80) and eSIM ($15), consistent with Australia baseline",
+        "Estimated",
+        95,
+        "Existing plan / allowance",
+        "#prep"
+      ],
+      [
+        "Contingency",
+        "Unpriced transfers, minor admission changes and currency variation",
+        "Estimated",
+        50,
+        "Planning reserve",
         "#prep"
       ]
     ],
-    "budgetNote": "The PDF quotes $2,047 ($1,743 + $70 + $234), and separately suggests $2,400 total flights starting from Brisbane. Fare scope and baggage are unclear; this scenario treats $2,400 as a whole-trip airfare allowance, subtracts the existing $889 Australia flight baseline, and adds a lodging reserve because the $255–460 weekly estimate does not clearly define inclusions. Bare dollar amounts assumed USD. Not a live fare quote.",
+    "budgetNote": "Research checked Dec 3, 2026. USD per person; three shared rooms for six. Australia baseline stays the same, adjusted to four Sydney nights. July airfare samples are nearby-date or historical benchmarks, not exact-date six-seat quotes; no carrier or return arrival is confirmed. Original PDF $2,047 and $2,400 flight totals have unclear scope, and $255–460 weekly estimate unclear inclusions; replaced with itemized independent estimates (not added again). Hotel rates are benchmarks, not reservations. Canyoning, premium hotels and other optional upgrades excluded. HCMC room planning assumption $60 (budget room average $29; see https://www.budgetyourtrip.com/vietnam/ho-chi-minh-city/trip-cost-1566083).",
     "flights": [
       [
         "Jul 10",
         "SYD → SGN",
-        "Nonstop ~8h 35–55m",
-        "Not supplied"
+        "Nonstop ~8h 35–55m; Jul 11 Jetstar $178 nearby-date sample",
+        "$300 budget; not exact-date quote"
       ],
       [
         "Jul 10/11",
         "SGN → Đà Lạt",
-        "Sleeper bus preferred; optional SGN → DLI flight",
-        "Bus $11–19; flight $70 RT cited"
+        "Sleeper bus 6–8h; current 12Go sample $12.96",
+        "$18 budget (ground transport)"
       ],
       [
         "Jul 15",
         "DLI → SGN",
-        "Flight timing TBD",
-        "Not separately priced"
+        "Nonstop ~1h; July 4 $34.59 nearby-date sample",
+        "$65 budget"
       ],
       [
         "Jul 16",
         "SGN → NYC",
-        "Route and arrival TBD",
-        "Not separately priced"
+        "Connections and arrival TBD; July historical average $807",
+        "$850 budget"
       ]
     ],
     "checklist": [
@@ -463,6 +520,7 @@ window.BB_ASIA_PLANS = {
         "summary": "Nonstop flight, hotel check-in and optional evening shows if the group has energy.",
         "tags": [
           "8–9h flight",
+          "$300 airfare allowance",
           "Free light shows"
         ],
         "hours": [
@@ -489,7 +547,7 @@ window.BB_ASIA_PLANS = {
         "title": "Universal Studios Singapore",
         "summary": "Full theme-park day with air-conditioned breaks between outdoor rides.",
         "tags": [
-          "$69 ticket estimate"
+          "S$76 adult published reference (~$60)"
         ],
         "hours": [
           [
@@ -514,7 +572,7 @@ window.BB_ASIA_PLANS = {
         "title": "Gardens by the Bay & Arab Street",
         "summary": "Visit the Cloud Forest and Flower Dome, wander Arab Street/Bugis and catch a missed light show.",
         "tags": [
-          "$36 dome estimate",
+          "S$46 adult (~$36)",
           "Free street strolls"
         ],
         "hours": [
@@ -541,7 +599,7 @@ window.BB_ASIA_PLANS = {
         "title": "Mandai Wildlife / Beach Alternative",
         "summary": "Prioritize pandas with indoor/shaded breaks; the source also assigns the beach to this date.",
         "tags": [
-          "$40–50 zoo estimate",
+          "River Wonders S$45 (~$35)",
           "Beach or aquarium alternative"
         ],
         "hours": [
@@ -600,7 +658,7 @@ window.BB_ASIA_PLANS = {
         "summary": "Arrive early to see the Rain Vortex and airport attractions before departing.",
         "tags": [
           "Jewel free viewing",
-          "Flight TBD"
+          "$925 airfare allowance"
         ],
         "hours": [
           [
@@ -618,50 +676,122 @@ window.BB_ASIA_PLANS = {
     "budget": [
       [
         "Flights",
-        "SYD → SIN + SIN → NYC (combined placeholder; no airfare in PDF)",
-        "Not quoted",
-        1500,
-        "Planning allowance",
-        "https://www.google.com/travel/flights"
+        "Jul 12 SYD → SIN; AirHint July sample fares $162–228, Traveloka Jul 3 $359.88. Budget above low-cost floor.",
+        "$230–400 planning range",
+        300,
+        "AirHint July samples (Dec 2)",
+        "https://deals.airhint.com/cheapest-deals/one-way/SYD/SIN/7"
       ],
       [
-        "Ground costs",
-        "Upper end of submitted $800–1,000 activities and stay estimate; assumed USD for conservative comparison",
-        "$800–1,000",
-        1000,
-        "Submitted PDF",
+        "Flights",
+        "Jul 17 SIN → NYC; Expedia July historical one-way average $884; Priceline recent typical $786.",
+        "$750–1,200 planning range",
+        925,
+        "Expedia July historical average",
+        "https://www.expedia.com/lp/flights/sin/jfk/singapore-to-new-york?flightType=ONE_WAY"
+      ],
+      [
+        "Lodging",
+        "Five nights, three shared rooms. July 2027 ibis budget Clarke Quay sample $144/room/night; allow $160 gross per room for fees and date variation.",
+        "$160/room × 5 ÷ 2",
+        400,
+        "TravelDeals July benchmark",
+        "https://traveldeals.com/stays/singapore/ibis-budget-singapore-clarke-quay"
+      ],
+      [
+        "Food",
+        "Six days of mostly hawker meals, plus theme park and airport allowance.",
+        "~$25/day",
+        150,
+        "Singapore hawker food price guide",
+        "https://tdmcglobal.com/blog/singapore-street-food-prices-guide"
+      ],
+      [
+        "Transport",
+        "MRT/bus: 5-day tourist pass S$45, plus airport/day-six transit and shared rides.",
+        "S$45 + extras",
+        60,
+        "Singapore Tourist Pass",
+        "https://thesingaporetouristpass.com.sg/faq/singapore-tourist-pass/"
+      ],
+      [
+        "Activities",
+        "Universal Studios adult: operator published usual price S$76 (promotion reference; date price may vary).",
+        "S$76",
+        60,
+        "Resorts World Sentosa",
+        "https://www.rwsentosa.com/en/promotions/upi-exclusive"
+      ],
+      [
+        "Activities",
+        "Flower Dome + Cloud Forest nonresident adult admission.",
+        "S$46",
+        36,
+        "Gardens by the Bay",
+        "https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html"
+      ],
+      [
+        "Activities",
+        "River Wonders nonresident adult admission; pandas; separate from Singapore Zoo/Night Safari.",
+        "S$45",
+        35,
+        "Mandai Wildlife Reserve",
+        "https://www.mandai.com/en/tickets-and-passes/single-attractions/river-wonders.html"
+      ],
+      [
+        "Activities",
+        "Sentosa beach light show allowance; beach/free light shows otherwise free.",
+        "Estimated",
+        16,
+        "Mount Faber Leisure",
+        "https://mountfaberleisure.com/attraction/wings-of-time-fireworks-symphony"
+      ],
+      [
+        "Activities",
+        "Flexible-day local activity allowance; not a Bintan/Malaysia excursion.",
+        "Estimated",
+        33,
+        "Planning allowance",
         "#schedule"
       ],
       [
-        "Food / transport",
-        "Allowance for meals and local transport not explicitly included in weekly total",
-        "S$10–30 food and S$3–15 transit on arrival",
-        200,
-        "Planning reserve",
-        "#prep"
+        "Baggage",
+        "Checked baggage reserve across extension flights; verify fare bundles",
+        "Estimated",
+        100,
+        "Planning allowance",
+        "#flights"
       ],
       [
         "Essentials",
-        "Remaining insurance, SIM and baggage allowance",
-        "Not quoted",
-        195,
-        "Planning allowance",
+        "Remaining 40% travel insurance ($80) and eSIM ($15), consistent with Australia baseline",
+        "Estimated",
+        95,
+        "Existing plan / allowance",
+        "#prep"
+      ],
+      [
+        "Contingency",
+        "Unpriced local transfers, ticket changes and currency variation",
+        "Estimated",
+        70,
+        "Planning reserve",
         "#prep"
       ]
     ],
-    "budgetNote": "The PDF gives S$100–140 per room/night (S$250–350 per person for five nights sharing), and $800–1,000 for activities and stay, without specifying the currency of the latter or airfare. For comparison this scenario assumes the bare dollar amount is USD, uses its upper end, and adds a separate meal/transit reserve and $1,500 regional/home airfare placeholder. Neither is a verified 2027 quote. Cross-border excursions may cost extra.",
+    "budgetNote": "Research checked Dec 3, 2026. USD per person, SGD conversion rounded to a planning rate of US$0.78/S$1 (not live FX). Three rooms sharing, five nights. The PDF's S$100–140 room/night is a budget target; July ibis sample US$144/night is used with fee allowance instead. Original $800–1,000 activities/stay estimate has unclear currency/scope and is replaced, not double-counted. July airfare examples and historical average are not exact-date six-seat quotes; return arrival and baggage terms not confirmed. Optional Bintan (~$100 ferry per source), LEGOLAND Malaysia, aquarium instead of beach, extra wildlife parks, express passes and premium activities may increase the total.",
     "flights": [
       [
         "Jul 12",
         "SYD → SIN",
-        "Nonstop ~8–9h",
-        "Not quoted"
+        "Nonstop ~8–9h; July sample fares $162–228; Qantas scheduled Jul 12",
+        "$300 budget; exact-date fare not verified"
       ],
       [
         "Jul 17",
         "SIN → NYC",
-        "Route and arrival TBD",
-        "Not quoted"
+        "Connections and arrival TBD; July historical average $884",
+        "$925 budget"
       ]
     ],
     "checklist": [
