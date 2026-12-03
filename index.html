@@ -14,6 +14,29 @@
 @media(max-width:580px){.wrap{width:calc(100% - 32px)}.eyebrow-bar{font-size:8px;letter-spacing:1.3px;padding-inline:16px}.site-header .brand-mark{height:37px;width:37px}.brand-mark svg{width:36px;height:36px}.brand-words strong{font-size:13px;letter-spacing:.9px}.brand-words small{font-size:7px;letter-spacing:1.45px}.hero{min-height:605px}.hero-content{padding:58px 0 68px}.hero h1{font-size:51px;letter-spacing:-1.8px}.hero h1 em{letter-spacing:-1.7px}.hero-content>p{font-size:16px}.hero-actions{align-items:flex-start;flex-direction:column;gap:15px}.hero-small{font-size:9px;line-height:1.5;margin-top:48px}.section-pad{padding:65px 0 75px}.journey-grid{grid-template-columns:1fr;gap:10px}.journey-card{min-height:0;padding:22px}.journey-icon{margin-top:9px}.journey-label{margin-top:12px}.section-head{align-items:start}.section-count{min-width:auto}.section-count strong{font-size:38px}.section-count span{font-size:8px}.section-intro h2,.section-head h2{font-size:34px}.filter-tabs{gap:0}.filter{padding:12px 8px;font-size:9px}.toolbar-right{flex-direction:column;align-items:stretch}.sort-wrap select{max-width:none;width:100%}.itinerary-grid{grid-template-columns:1fr;gap:15px}.card-media{height:232px}.card-body{padding:21px}.feature-band{min-height:320px}.feature-band h2{font-size:35px}.planning-grid{grid-template-columns:1fr;gap:18px}.footer-bottom{flex-direction:column}.compare-dock-inner{min-height:84px}.compare-dock-inner strong{font-size:12px}.compare-dock .button{font-size:10px;padding:10px 9px;min-height:42px}.dock-clear{font-size:9px}.compare-dock-actions{gap:8px}.modal-backdrop{padding:0}.detail-modal,.comparison-modal{max-height:100dvh;height:100dvh;width:100%}.detail-hero{height:252px}.detail-hero-text{bottom:20px;left:20px;right:20px}.detail-inner{padding:24px 20px 55px}.detail-stats{grid-template-columns:repeat(2,1fr)}.detail-stat:nth-child(2){border-right:0}.detail-stat:nth-child(-n+2){border-bottom:1px solid #dfe6e5}.detail-stat:nth-child(3){padding-left:0}.detail-day{grid-template-columns:100px 1fr;gap:12px}.detail-columns{grid-template-columns:1fr}.comparison-modal{padding:23px 16px}.compare-modal-top h2{font-size:29px}.footer-inner>div:last-child{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+.featured-plans{background:#203039;color:#fff;padding:64px 0}
+.featured-plans .section-intro{margin-bottom:36px}
+.featured-plans .section-intro>p:last-child{color:#cad7dc}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.featured-card{background:#17252d;border:1px solid #354c57;display:flex;flex-direction:column;min-width:0}
+.featured-card>img{height:175px;width:100%;object-fit:cover}
+.featured-card-body{padding:22px;display:flex;flex:1;flex-direction:column;gap:14px}
+.featured-card h3{margin:0;font-size:24px;font-weight:500;line-height:1.2}
+.featured-card p{margin:0;color:#cad7dc;font-size:14px;line-height:1.55}
+.featured-card .featured-price{color:#f1b7a6;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums}
+.featured-price small{font-size:13px;font-weight:400;color:#cad7dc}
+.featured-card .featured-credit{font-size:11px}
+.featured-credit a{text-decoration:underline;text-underline-offset:2px}
+.featured-card .button{margin-top:auto;align-self:stretch}
+.featured-budget{padding:12px;border:1px solid #354c57;background:#203039}
+.featured-budget label{display:block;color:#e2ecee;font-size:13px;font-weight:700}
+.featured-budget input{display:block;width:100%;height:28px;margin:3px 0 1px;accent-color:#f1b7a6;cursor:pointer}
+.featured-budget-stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 -5px}
+.featured-budget-stops button{min-height:40px;padding:4px 0;border:0;border-radius:2px;background:transparent;color:#cad7dc;font-size:11px;line-height:1.2}
+.featured-budget-stops button:hover,.featured-budget-stops button[aria-pressed="true"]{background:#354c57;color:#fff}
+.featured-budget-stops button[aria-pressed="true"]{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.featured-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}}
   </style>
 
 <link rel="stylesheet" href="flight-prices.css?v=4" />
@@ -30,7 +53,7 @@
       </a>
       <button class="mobile-nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#final-plans" style="color:#f1b7a6">VANUATU &amp; FIJI PLANS</a>
+        <a href="#final-plans" style="color:#f1b7a6">DETAILED PLANS</a>
         <a href="#journey">OUR JOURNEY</a>
         <a href="#itineraries">DESTINATIONS</a>
         <a href="#planning">TRAVEL NOTES</a>
@@ -67,53 +90,55 @@
       </div>
     </section>
 
-    <section class="section-pad" id="final-plans" aria-labelledby="final-plans-title" style="background:#203039;color:#fff;padding:64px 0">
+    <section class="featured-plans section-pad" id="final-plans" aria-labelledby="final-plans-title">
       <div class="wrap">
-        <div class="section-intro section-intro-center" style="margin-bottom:36px">
+        <div class="section-intro section-intro-center">
           <span class="mini-rule"></span>
-          <p class="overline" style="color:#f1b7a6">DEEP-DIVE DAY-BY-DAY PLANS · FLEXIBLE SYDNEY LENGTH</p>
-          <h2 id="final-plans-title" style="color:#fff">Detailed Itineraries: South Pacific &amp; Asia</h2>
-          <p style="color:#cad7dc">Five detailed routes with destination previews, day-by-day schedules and separated Australia vs. Post-Australia budgets. The Vanuatu/Fiji plans use existing quoted prices; the Vietnam and Singapore alternatives use researched planning estimates.</p>
+          <h2 id="final-plans-title">Compare detailed itineraries</h2>
+          <p>Estimated full-trip costs in USD per person. Open a plan for the day-by-day schedule and cost breakdown.</p>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
-          <article style="background:#17252d;border:1px solid #354c57;display:flex;flex-direction:column;overflow:hidden">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Lava_trails_at_Mount_Yasur_Volcano%2C_Tanna%2C_Vanuatu_%2849181693888%29.jpg/1280px-Lava_trails_at_Mount_Yasur_Volcano%2C_Tanna%2C_Vanuatu_%2849181693888%29.jpg" alt="Mount Yasur Volcano at night" style="height:175px;width:100%;object-fit:cover" loading="lazy" />
-            <div style="padding:22px;display:flex;flex-direction:column;gap:8px;flex:1">
-              <span style="font-size:10px;letter-spacing:1.8px;font-weight:800;color:#f1b7a6">OPTION 1 · PRIMARY UNDER-BUDGET PLAN</span>
-              <h3 style="margin:0;font-size:22px;font-weight:500;color:#fff">Vanuatu + Fiji (3 Islands)</h3>
-              <p style="margin:0;font-size:13px;line-height:1.6;color:#cad7dc">Mt. Yasur volcano, Efate waterfalls &amp; Underwater Post Office, Beachcomber/Bounty Island, and Cast Away Island sailing.</p>
-              <p style="margin:6px 0 14px;font-size:13px;color:#f1b7a6"><strong>$5,927/pp all-in</strong> · AU $3,186 + Post-AU $2,741</p>
-              <a class="button button-accent" href="vanuatu-fiji.html" style="margin-top:auto">Open Vanuatu + Fiji Plan ↗</a>
+        <div class="featured-grid">
+          <article class="featured-card">
+            <img id="vanuatuPlanImage" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Lava_trails_at_Mount_Yasur_Volcano%2C_Tanna%2C_Vanuatu_%2849181693888%29.jpg/1280px-Lava_trails_at_Mount_Yasur_Volcano%2C_Tanna%2C_Vanuatu_%2849181693888%29.jpg" alt="Mount Yasur Volcano at night" loading="lazy">
+            <div class="featured-card-body">
+              <h3>Vanuatu</h3>
+              <p class="featured-price"><strong id="vanuatuPrice">$5,927</strong> <small>per person</small></p>
+              <div class="featured-budget" id="vanuatuBudgetControls" hidden>
+                <label for="vanuatuBudget">Choose a Vanuatu plan</label>
+                <input id="vanuatuBudget" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Vanuatu + Fiji, $5,927 per person">
+                <div class="featured-budget-stops" aria-label="Vanuatu plans" role="group">
+                  <button type="button" aria-pressed="false">Vanuatu only</button>
+                  <button type="button" aria-pressed="true">Vanuatu + Fiji</button>
+                  <button type="button" aria-pressed="false">Yasawa upgrade</button>
+                </div>
+              </div>
+              <p id="vanuatuSummary">Mount Yasur, Efate waterfalls, and a three-island Fiji finale with Cast Away Island sailing.</p>
+              <noscript><p><a href="vanuatu-only.html">Vanuatu only · $5,560</a><br><a href="vanuatu-fiji-yasawa.html">Yasawa upgrade · $6,199</a></p></noscript>
+              <a class="button button-accent" id="vanuatuPlanLink" href="vanuatu-fiji.html">Vanuatu + Fiji itinerary ↗</a>
             </div>
           </article>
 
-          <article style="background:#17252d;border:1px solid #354c57;display:flex;flex-direction:column;overflow:hidden">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Hideaway_Island%2C_Vanuatu%2C_31_May_2006_-_Flickr_-_PhillipC.jpg/1280px-Hideaway_Island%2C_Vanuatu%2C_31_May_2006_-_Flickr_-_PhillipC.jpg" alt="Hideaway Island Vanuatu" style="height:175px;width:100%;object-fit:cover" loading="lazy" />
-            <div style="padding:22px;display:flex;flex-direction:column;gap:8px;flex:1">
-              <span style="font-size:10px;letter-spacing:1.8px;font-weight:800;color:#93dbb2">OPTION 2 · LOWEST COST · HOME SUNDAY 4:23 PM</span>
-              <h3 style="margin:0;font-size:22px;font-weight:500;color:#fff">Vanuatu-Only Deep Dive</h3>
-              <p style="margin:0;font-size:13px;line-height:1.6;color:#cad7dc">2 nights on Tanna (Mt. Yasur + Yakel + Blue Cave!), full Efate round-island tour, and 1-stop Air Canada Sunday return.</p>
-              <p style="margin:6px 0 14px;font-size:13px;color:#93dbb2"><strong>$5,560/pp all-in</strong> · Saves $367/pp ($2,202 grp!)</p>
-              <a class="button button-outline-white" href="vanuatu-only.html" style="margin-top:auto">Open Vanuatu-Only Plan ↗</a>
+          <article class="featured-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Da%20Lat%20-%20Viet%20Nam.jpg?width=1280" alt="Đà Lạt" loading="lazy">
+            <div class="featured-card-body">
+              <h3>Vietnam</h3>
+              <p class="featured-price"><strong>$4,885</strong> <small>per person</small></p>
+              <p>Vintage rail, gardens and waterfalls in Đà Lạt, followed by a night in Ho Chi Minh City.</p>
+              <p class="featured-credit"><a href="https://commons.wikimedia.org/wiki/File:Da_Lat_-_Viet_Nam.jpg" target="_blank" rel="noopener noreferrer">Tuong Lam Photos</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+              <a class="button button-outline-white" href="da-lat.html">Vietnam itinerary ↗</a>
             </div>
           </article>
 
-          <article style="background:#17252d;border:1px solid #354c57;display:flex;flex-direction:column;overflow:hidden">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Fiji%2C_Yasawa_Islands.jpg" alt="Yasawa Islands Fiji" style="height:175px;width:100%;object-fit:cover" loading="lazy" />
-            <div style="padding:22px;display:flex;flex-direction:column;gap:8px;flex:1">
-              <span style="font-size:10px;letter-spacing:1.8px;font-weight:800;color:#8bd1e0">OPTION 1+ · PEAK JULY WILDLIFE UPGRADE</span>
-              <h3 style="margin:0;font-size:22px;font-weight:500;color:#fff">Yasawa Manta Ray Upgrade</h3>
-              <p style="margin:0;font-size:13px;line-height:1.6;color:#cad7dc">Same Australia + Mt. Yasur route, upgraded to 5-Day Bula Pass: Barefoot Kuata reef sharks &amp; Barefoot Manta wild manta rays!</p>
-              <p style="margin:6px 0 14px;font-size:13px;color:#8bd1e0"><strong>$6,199/pp all-in</strong> · AU $3,186 + Post-AU $3,013</p>
-              <a class="button button-outline-white" href="vanuatu-fiji-yasawa.html" style="margin-top:auto">Open Yasawa Upgrade Plan ↗</a>
+          <article class="featured-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore%20-%20Supertree%20Grove%2C%20Gardens%20by%20the%20Bay.jpg?width=1280" alt="Supertree Grove" loading="lazy">
+            <div class="featured-card-body">
+              <h3>Singapore</h3>
+              <p class="featured-price"><strong>$5,415</strong> <small>per person</small></p>
+              <p>Universal Studios, Gardens by the Bay, pandas, and time for the beach or Jewel Changi.</p>
+              <p class="featured-credit"><a href="https://commons.wikimedia.org/wiki/File:Singapore_-_Supertree_Grove%2C_Gardens_by_the_Bay.jpg" target="_blank" rel="noopener noreferrer">DINS-COM</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+              <a class="button button-outline-white" href="singapore.html">Singapore itinerary ↗</a>
             </div>
           </article>
-<article style="background:#17252d;border:1px solid #354c57;display:flex;flex-direction:column;overflow:hidden">
-<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Da%20Lat%20-%20Viet%20Nam.jpg?width=1280" alt="Đà Lạt" style="height:175px;width:100%;object-fit:cover" loading="lazy">
-<div style="padding:22px;display:flex;flex-direction:column;gap:8px;flex:1"><span style="font-size:10px;letter-spacing:1.8px;font-weight:800;color:#8bd1e0">ADDITIONAL DETAILED PLAN · JUL 10 DEPARTURE FROM SYDNEY</span><h3 style="margin:0;font-size:22px;font-weight:500;color:#fff">Đà Lạt + Ho Chi Minh City</h3><p style="margin:0;font-size:13px;line-height:1.6;color:#cad7dc">A seven-day Vietnam extension with vintage rail, flower gardens, Mongo Land, flexible adventure days and one final night in Ho Chi Minh City.</p><p style="margin:6px 0 14px;font-size:13px;color:#8bd1e0"><strong>~$4,885/pp planning estimate</strong> · AU $3,158 + Post-AU $1,727 · six-adult fares checked Dec 3, 2026</p><p style="font-size:11px;color:#cad7dc;margin:0"><a href="https://commons.wikimedia.org/wiki/File:Da_Lat_-_Viet_Nam.jpg" target="_blank" rel="noopener noreferrer">Tuong Lam Photos</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p><a class="button button-outline-white" href="da-lat.html" style="margin-top:auto">Open Đà Lạt + Ho Chi Minh City Plan ↗</a></div></article>
-<article style="background:#17252d;border:1px solid #354c57;display:flex;flex-direction:column;overflow:hidden">
-<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore%20-%20Supertree%20Grove%2C%20Gardens%20by%20the%20Bay.jpg?width=1280" alt="Supertree Grove" style="height:175px;width:100%;object-fit:cover" loading="lazy">
-<div style="padding:22px;display:flex;flex-direction:column;gap:8px;flex:1"><span style="font-size:10px;letter-spacing:1.8px;font-weight:800;color:#8bd1e0">ADDITIONAL DETAILED PLAN · JUL 12 DEPARTURE FROM SYDNEY</span><h3 style="margin:0;font-size:22px;font-weight:500;color:#fff">Singapore</h3><p style="margin:0;font-size:13px;line-height:1.6;color:#cad7dc">Six days in Singapore after an extra day in Sydney: Universal Studios, Gardens by the Bay, pandas, beach options, a flexible day and Jewel Changi.</p><p style="margin:6px 0 14px;font-size:13px;color:#8bd1e0"><strong>~$5,415/pp planning estimate</strong> · AU $3,324 + Post-AU $2,091 · six-adult fares checked Dec 3, 2026</p><p style="font-size:11px;color:#cad7dc;margin:0"><a href="https://commons.wikimedia.org/wiki/File:Singapore_-_Supertree_Grove%2C_Gardens_by_the_Bay.jpg" target="_blank" rel="noopener noreferrer">DINS-COM</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p><a class="button button-outline-white" href="singapore.html" style="margin-top:auto">Open Singapore Plan ↗</a></div></article>
         </div>
       </div>
     </section>
@@ -435,6 +460,58 @@ function copyText(text){
 }
 function copyTrip(id){const t=TRIPS.find(t=>t.id===id);if(!t)return;copyText(`BEYOND BRISBANE 2027 — ${t.name}\n${t.subtitle}\nFixed: Brisbane June 27–July 6; Sydney around July 6–10\nRoute: ${t.route}\nDates: ${t.dates}\nRelative budget: ${t.cost}; pace: ${t.pace}\n\n${t.days.map(d=>d.join(': ')).join('\n')}\n\nWhy it works:\n${t.good.map(x=>'- '+x).join('\n')}\n\nCheck:\n${t.watch.map(x=>'- '+x).join('\n')}\n\nPlanning estimates only; not verified bookings.`)}
 function copyComparison(){const trips=[...state.compare].map(id=>TRIPS.find(t=>t.id===id)).filter(Boolean);copyText(`BEYOND BRISBANE 2027 — COMPARISON\n\n${trips.map(t=>`${t.name}\nRoute: ${t.route}\nBudget: ${t.cost}; pace: ${t.pace}\nBest for: ${t.best}\nRest: ${t.downtime}\nWatch: ${t.watch[0]}`).join('\n\n')}\n\nIllustrative planning, not actual flight quotes.`)}
+
+
+function initVanuatuBudget(){
+ const controls=document.getElementById('vanuatuBudgetControls');
+ const slider=document.getElementById('vanuatuBudget');
+ const stops=[...controls.querySelectorAll('button')];
+ const image=document.getElementById('vanuatuPlanImage');
+ const price=document.getElementById('vanuatuPrice');
+ const summary=document.getElementById('vanuatuSummary');
+ const link=document.getElementById('vanuatuPlanLink');
+ const plans=[
+  {
+   price:'$5,560',
+   summary:'Two nights on Tanna for Mount Yasur, Yakel and the Blue Cave, plus a full Efate island tour.',
+   image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Hideaway_Island%2C_Vanuatu%2C_31_May_2006_-_Flickr_-_PhillipC.jpg/1280px-Hideaway_Island%2C_Vanuatu%2C_31_May_2006_-_Flickr_-_PhillipC.jpg',
+   alt:'Hideaway Island, Vanuatu',
+   href:'vanuatu-only.html'
+  },
+  {price:price.textContent,summary:summary.textContent,image:image.getAttribute('src'),alt:image.alt,href:link.getAttribute('href')},
+  {
+   price:'$6,199',
+   summary:'Mount Yasur and Fiji’s Yasawa Islands, with reef sharks at Barefoot Kuata and manta rays at Barefoot Manta.',
+   image:'https://upload.wikimedia.org/wikipedia/commons/3/39/Fiji%2C_Yasawa_Islands.jpg',
+   alt:'Yasawa Islands, Fiji',
+   href:'vanuatu-fiji-yasawa.html'
+  }
+ ];
+ function showPlan(){
+  const index=Number(slider.value);
+  const plan=plans[index];
+  const name=stops[index].textContent;
+  image.src=plan.image;
+  image.alt=plan.alt;
+  price.textContent=plan.price;
+  summary.textContent=plan.summary;
+  link.href=plan.href;
+  link.textContent=name+' itinerary ↗';
+  slider.setAttribute('aria-valuetext',name+', '+plan.price+' per person');
+  stops.forEach((stop,i)=>stop.setAttribute('aria-pressed',String(i===index)));
+ }
+ slider.addEventListener('input',showPlan);
+ stops.forEach((stop,index)=>{
+  stop.setAttribute('aria-label',stop.textContent+', '+plans[index].price+' per person');
+  stop.addEventListener('click',()=>{
+   slider.value=index;
+   showPlan();
+  });
+ });
+ controls.hidden=false;
+ showPlan();
+}
+initVanuatuBudget();
 
 // Event delegation keeps all filters, modal details, and comparison buttons functional.
 document.addEventListener('click',event=>{
