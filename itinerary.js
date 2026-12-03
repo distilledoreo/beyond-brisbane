@@ -617,7 +617,19 @@
 
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
+  const asiaPlan = () => window.BB_ASIA_PLANS?.[state.mode];
+  function asiaAustraliaDays(p) {
+    const days = DAYS_AUSTRALIA.slice(0,p.sydneyNights === 4 ? 15 : 16).map(d => ({
+      ...d, legLabel:d.legLabel.replace(/NT (\d+)\/5(?: · EXTENDED!)?/g,'NT $1/'+p.sydneyNights),
+      summary:d.summary.replace(' or Air Canada via Vancouver for Vanuatu-Only.','.'),
+      hours:d.hours.map(([t,h])=>[t,h.replace(/ <em>\(Option 2 Vanuatu-Only:[\s\S]*?<\/em>/,'').replace('pack for Vanuatu!','pack for the next destination!').replace('5 Sydney breakfasts',p.sydneyNights+' Sydney breakfasts')])
+    }));
+    if(p.sydneyNights===6)days.push({day:17,date:'Sun, Jul 11',leg:'sydney',legLabel:'LEG 1 · SYDNEY (NT 6/6)',title:'Extra Sydney Day',summary:'The Singapore proposal reserves one additional day in Sydney. Keep it flexible for rest or missed sightseeing.',tags:['Flexible day','Extra Sydney night'],hours:[['Morning','Choose a relaxed Sydney activity or revisit a favorite area.'],['Afternoon','Rest, pack and prepare for the Singapore flight.']]});
+    return days;
+  }
   function getDaysForMode() {
+    const p=asiaPlan();
+    if(p)return asiaAustraliaDays(p).concat(p.days);
     if (state.mode === 'vu') return DAYS_AUSTRALIA.concat(DAYS_VU_ONLY);
     if (state.mode === 'vf_yasawa') {
       const post = DAYS_VF.map(d => DAYS_VF_YASAWA_SWAP[d.day] || d);
@@ -640,6 +652,7 @@
   function renderVideos() {
     const root = document.getElementById('videoGrid');
     if (!root) return;
+    if(asiaPlan())return;
     const vids = VIDEOS_BY_MODE[state.mode] || VIDEOS_BY_MODE.vf;
     root.innerHTML = vids.map(v => `
       <article class="video-card">
@@ -665,10 +678,11 @@
     let html = '';
     let lastChapter = '';
     filtered.forEach(d => {
-      const chap = d.day <= 11 ? 'brisbane' : (d.day <= 16 ? 'sydney' : (d.leg === 'vanuatu' ? 'vanuatu' : 'fiji'));
+      const p=asiaPlan();
+      const chap = p ? d.leg : (d.day <= 11 ? 'brisbane' : (d.day <= 16 ? 'sydney' : (d.leg === 'vanuatu' ? 'vanuatu' : 'fiji')));
       if (state.legFilter === 'all' && chap !== lastChapter) {
         lastChapter = chap;
-        const meta = {
+        const meta = p ? ({brisbane:['LEG 1 · AUSTRALIA','New York → Brisbane (9 booked nights · 2027 International Convention)',false],sydney:['LEG 1 · AUSTRALIA','Sydney ('+p.sydneyNights+' nights)',false],[p.leg]:['LEG 2 · POST-AUSTRALIA',p.name,true]}[chap]) : {
           brisbane: ['LEG 1 · AUSTRALIA · DAYS 1–11', 'New York → Brisbane (9 Booked Nights · 2027 International Convention)', false],
           sydney: ['LEG 1 · AUSTRALIA · DAYS 12–16 (EXTENDED THROUGH SATURDAY!)', 'Sydney (5 Nights · Harbour, Bethel & Blue Mountains)', false],
           vanuatu: ['LEG 2 · POST-AUSTRALIA · VANUATU', state.mode === 'vu' ? 'Vanuatu Deep Dive (Port Vila, 2 Nights Tanna/Mt. Yasur & Efate)' : 'Vanuatu Adventure (Port Vila, Mount Yasur Volcano & Efate Trio)', true],
@@ -705,7 +719,24 @@
     root.innerHTML = html;
   }
 
+  function renderAsiaBudget(p) {
+    const rows=BUDGET_LEG1_ROWS.map(r=>[...r]);
+    rows[3]=['Lodging','Sydney '+p.sydneyNights+' nights: shared 3-bedroom suite; scaled from existing plan','A$450/nt × '+p.sydneyNights,248+(p.sydneyNights-5)*50,'Existing plan baseline','https://www.meritonsuites.com.au'];
+    rows[4]=['Food','Brisbane and Sydney meals; adjusted from existing plan for '+p.sydneyNights+' Sydney nights','Planning baseline',462+(p.sydneyNights-5)*33,'Existing plan baseline','https://www.numbeo.com'];
+    const au=rows.reduce((n,r)=>n+r[3],0),post=p.budget.reduce((n,r)=>n+r[3],0),total=au+post;
+    const status=total<=6000?money(6000-total)+'/pp below $6,000':money(total-6000)+'/pp above $6,000';
+    document.getElementById('heroTotal').textContent=money(total)+'/pp';
+    document.getElementById('heroSub').textContent=status+' · provisional';
+    document.getElementById('heroAu').textContent=money(au)+'/pp';
+    document.getElementById('heroPost').textContent=money(post)+'/pp';
+    const card=(title,value,note,grand=false)=>'<div class="budget-card'+(grand?' is-grand':'')+'"><small>'+title+'</small><p class="budget-big">'+money(value)+'<span style="font-size:16px"> / pp</span></p><p class="budget-sub">Group of 6: <strong>'+money(value*6)+'</strong></p><div class="budget-bar"><div class="budget-fill" style="width:'+Math.min(100,Math.round(value/(grand?6000:total)*100))+'%"></div></div><p class="budget-meta">'+note+'</p></div>';
+    document.getElementById('budgetSplit').innerHTML=card('LEG 1 · AUSTRALIA',au,'Existing detailed plan baseline, adjusted for Sydney nights. Includes booked Brisbane hotel.')+card('LEG 2 · POST-AUSTRALIA',post,'Submitted estimates plus explicitly marked planning reserves.')+card('COMBINED FULL-TRIP ESTIMATE',total,status+' · not a verified quote.',true);
+    const table=(rs,label,sum)=>'<table class="cost-table"><thead><tr><th>Category</th><th>Item &amp; Details</th><th>Local rate / basis</th><th class="num">Per person</th><th class="num">Group (6)</th><th>Source</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><strong>'+r[0]+'</strong></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="num"><strong>'+money(r[3])+'</strong></td><td class="num">'+money(r[3]*6)+'</td><td><a href="'+r[5]+'">'+r[4]+'</a></td></tr>').join('')+'<tr class="total-row"><td colspan="3">'+label+'</td><td class="num">'+money(sum)+'</td><td class="num">'+money(sum*6)+'</td><td>USD estimate</td></tr></tbody></table>';
+    document.getElementById('leg1Table').innerHTML=table(rows,'SUBTOTAL — AUSTRALIA',au);
+    document.getElementById('leg2Table').innerHTML=table(p.budget,'SUBTOTAL — POST-AUSTRALIA',post);
+  }
   function renderBudget() {
+    const p=asiaPlan();if(p){renderAsiaBudget(p);return;}
     const b = getBudgetForMode();
     const pct = Math.min(100, Math.round((b.grand / 6000) * 100));
     const diff = 6000 - b.grand;
@@ -753,6 +784,7 @@
   }
 
   function renderFlights() {
+    if(asiaPlan())return;
     const plan = state.mode === 'vu' ? CHOSEN_FLIGHTS.vu : CHOSEN_FLIGHTS.vf;
     const total = plan.rows.reduce((s, r) => s + r[6], 0);
     const auTotal = plan.rows.filter(r => r[0].startsWith('Leg 1')).reduce((s, r) => s + r[6], 0);
@@ -773,7 +805,8 @@
     const saved = JSON.parse(localStorage.getItem(key) || '{}');
     const root = document.getElementById('prepChecklist');
     if (!root) return;
-    const items = CHECKLIST_COMMON.concat(state.mode === 'vu' ? CHECKLIST_VU_EXTRA : CHECKLIST_FIJI_EXTRA);
+    const p=asiaPlan();
+    const items = p ? ['Confirm Australia flights and checked baggage for all six travelers','Confirm Sydney lodging for '+p.sydneyNights+' nights','Reserve Australasia Branch Office tour if desired','Apply for Australia ETA and arrange travel insurance'].concat(p.checklist) : CHECKLIST_COMMON.concat(state.mode === 'vu' ? CHECKLIST_VU_EXTRA : CHECKLIST_FIJI_EXTRA);
     root.innerHTML = items.map((text, idx) => {
       const done = !!saved[idx];
       return `<label class="check-item ${done ? 'is-done' : ''}"><input type="checkbox" data-check="${idx}" ${done ? 'checked' : ''}/><span>${text}</span></label>`;
